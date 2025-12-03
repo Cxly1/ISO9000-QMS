@@ -217,9 +217,10 @@ body {
 /* ===== PDCA ===== */
 .pdca-section {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+    border-radius: var(--radius); padding: 20px 12px; margin-bottom: 24px;
+    overflow-x: auto;
 }
-.pdca-section h3 { text-align: center; margin-bottom: 24px; }
+.pdca-section h3 { text-align: center; margin-bottom: 24px; font-size: 1.1rem; }
 .pdca-cycle { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .pdca-item {
     display: flex; flex-direction: column; align-items: center;
@@ -485,13 +486,20 @@ body {
     .sidebar.active { transform: translateX(0); }
     .main-content { margin-left: 0; }
     .menu-toggle { display: block; }
-    .views-container { padding: 16px; }
+    .views-container { padding: 12px; }
     .kpi-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
     .kpi-card { padding: 14px; }
     .kpi-value { font-size: 1.3rem; }
     .user-name { display: none; }
-    .pdca-cycle { flex-direction: column; }
-    .pdca-arrow { transform: rotate(90deg); }
+    
+    .pdca-section { padding: 16px 10px; }
+    .pdca-section h3 { font-size: 0.95rem; margin-bottom: 16px; }
+    .pdca-cycle { flex-direction: column; gap: 4px; }
+    .pdca-item { padding: 12px 20px; min-width: auto; width: 80%; }
+    .pdca-icon { width: 36px; height: 36px; font-size: 1rem; }
+    .pdca-item h4 { font-size: 0.85rem; }
+    .pdca-item p { font-size: 0.7rem; }
+    .pdca-arrow { transform: rotate(90deg); font-size: 1.2rem; }
     .workflow-steps { flex-direction: column; align-items: center; }
     
     .game-screen { min-height: 450px; }
