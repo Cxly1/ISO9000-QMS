@@ -1,5 +1,27 @@
 // ===== INSPECTOR DE CALIDAD - Juego Arcade =====
 // ¡Atrapa las no conformidades antes de que escapen!
+// Con ranking COMPARTIDO en tiempo real via Firebase
+
+// ===== FIREBASE CONFIG =====
+const firebaseConfig = {
+    apiKey: "AIzaSyDemoKeyReplace",
+    authDomain: "iso9000-qms.firebaseapp.com",
+    databaseURL: "https://iso9000-qms-default-rtdb.firebaseio.com",
+    projectId: "iso9000-qms",
+    storageBucket: "iso9000-qms.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abcdef123456"
+};
+
+// Inicializar Firebase
+let db = null;
+try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    console.log('🔥 Firebase conectado!');
+} catch (e) {
+    console.warn('Firebase no configurado, usando localStorage');
+}
 
 // Productos (emoji, esDefecto)
 const PRODUCTS = [
@@ -280,19 +302,45 @@ function showScreen(id) {
     document.getElementById(id)?.classList.remove('hidden');
 }
 
-// Leaderboard
+// ===== LEADERBOARD CON FIREBASE =====
 function saveScore(entry) {
-    let lb = JSON.parse(localStorage.getItem('qms_leaderboard') || '[]');
-    lb.push(entry);
-    lb.sort((a, b) => b.score - a.score);
-    lb = lb.slice(0, 15);
-    localStorage.setItem('qms_leaderboard', JSON.stringify(lb));
+    if (db) {
+        // Guardar en Firebase (compartido)
+        db.ref('leaderboard').push(entry);
+    } else {
+        // Fallback a localStorage
+        let lb = JSON.parse(localStorage.getItem('qms_leaderboard') || '[]');
+        lb.push(entry);
+        lb.sort((a, b) => b.score - a.score);
+        lb = lb.slice(0, 20);
+        localStorage.setItem('qms_leaderboard', JSON.stringify(lb));
+    }
 }
 
 function loadLeaderboard() {
-    const lb = JSON.parse(localStorage.getItem('qms_leaderboard') || '[]');
     const container = document.getElementById('leaderboard');
+    if (!container) return;
     
+    if (db) {
+        // Cargar desde Firebase en tiempo real
+        db.ref('leaderboard').orderByChild('score').limitToLast(20).on('value', (snapshot) => {
+            const entries = [];
+            snapshot.forEach(child => {
+                entries.push(child.val());
+            });
+            // Ordenar de mayor a menor
+            entries.sort((a, b) => b.score - a.score);
+            renderLeaderboard(entries);
+        });
+    } else {
+        // Fallback a localStorage
+        const lb = JSON.parse(localStorage.getItem('qms_leaderboard') || '[]');
+        renderLeaderboard(lb);
+    }
+}
+
+function renderLeaderboard(lb) {
+    const container = document.getElementById('leaderboard');
     if (!container) return;
     
     if (lb.length === 0) {
@@ -321,9 +369,13 @@ function loadLeaderboard() {
 }
 
 function clearLeaderboard() {
-    if (confirm('¿Borrar ranking?')) {
-        localStorage.removeItem('qms_leaderboard');
-        loadLeaderboard();
+    if (confirm('¿Borrar TODO el ranking compartido?')) {
+        if (db) {
+            db.ref('leaderboard').remove();
+        } else {
+            localStorage.removeItem('qms_leaderboard');
+        }
+        renderLeaderboard([]);
     }
 }
 
