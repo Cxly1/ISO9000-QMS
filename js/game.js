@@ -4,13 +4,13 @@
 
 // ===== FIREBASE CONFIG =====
 const firebaseConfig = {
-    apiKey: "AIzaSyDemoKeyReplace",
+    apiKey: "AIzaSyBQgdcB0vLvIKJ-maFYBZMhBrbQqAuJd6Y",
     authDomain: "iso9000-qms.firebaseapp.com",
     databaseURL: "https://iso9000-qms-default-rtdb.firebaseio.com",
     projectId: "iso9000-qms",
-    storageBucket: "iso9000-qms.appspot.com",
-    messagingSenderId: "123456789",
-    appId: "1:123456789:web:abcdef123456"
+    storageBucket: "iso9000-qms.firebasestorage.app",
+    messagingSenderId: "789550696032",
+    appId: "1:789550696032:web:9a028d9cdbe41e6a4b2505"
 };
 
 // Inicializar Firebase
